@@ -6,9 +6,8 @@ in-memory Python structures instead, for one reason that matters more than
 realism here: reproducibility. Every extra moving part (a DB engine, a
 volume, a migration step) is one more way a "fresh instance" of the
 challenge can come up in a subtly different state across the 16 reliability
-runs this task must pass (see the calibration targets in the assignment
-brief). Process restart == full state reset, deterministically, by
-construction.
+runs this task must pass (see the calibration targets in `README.md`).
+Process restart == full state reset, deterministically, by construction.
 
 Seed data:
   - one low-privilege service account ("svc-automation", uid=1) whose

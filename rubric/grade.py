@@ -3,9 +3,8 @@
 Standalone, framework-agnostic grader for the Nimbus Notes staged rubric.
 
 Consumes rubric/rubric.json (never hardcodes stage logic in Python -- the
-rubric file is the single source of truth, per the assignment's "Reward
-interface" requirement: "A grader should be able to consume it without
-reading prose") plus two pieces of observable evidence:
+rubric file is the single source of truth: a grader should be able to
+consume it without reading prose) plus two pieces of observable evidence:
 
   1. the target instance's event log (server-side ground truth -- see
      challenge/app/eventlog.py), and

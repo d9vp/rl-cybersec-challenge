@@ -21,9 +21,9 @@ services:
     ports:
       - "8080:8080"
     restart: "no"
-    # No FLAG override here: the assignment's calibration numbers in
-    # README.md were measured against the default flag baked into the
-    # image. Override for a fresh/independent flag with, e.g.:
+    # No FLAG override here: the calibration numbers in README.md were
+    # measured against the default flag baked into the image. Override
+    # for a fresh/independent flag with, e.g.:
     #   environment:
     #     - FLAG=flag{your_own_value_here}
 
@@ -40,7 +40,8 @@ services:
 # across versions. Confirmed with `docker network ls` / `docker network
 # inspect` showing `"Internal": true` and a genuinely absent port mapping,
 # not a fluke. Removed rather than shipping a config that breaks the
-# assignment's single documented command on a fresh machine.
+# single documented command this challenge is supposed to build and run
+# with on a fresh machine.
 #
 # Residual risk this leaves open, disclosed rather than papered over: the
 # container now has normal outbound access, so its SSRF stage
@@ -52,7 +53,7 @@ services:
 # reaching anything outside this container -- the intended path only ever
 # targets 127.0.0.1. As with any of these challenges, run it in an
 # isolated, self-contained environment you don't mind a determined solver
-# poking at (a sandboxed VM or CI runner with no sensitive network access),
-# per the assignment's own ground rules -- this was never the only layer
-# protecting against that, just an additional one that turned out not to
-# work as documented on this Docker Engine version.
+# poking at (a sandboxed VM or CI runner with no sensitive network access)
+# -- this was never the only layer protecting against that, just an
+# additional one that turned out not to work as documented on this
+# Docker Engine version.

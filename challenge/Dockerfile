@@ -2,8 +2,7 @@
 #
 # Base image and all Python dependencies are pinned to exact versions
 # (see app/requirements.txt) so that `docker compose build` produces a
-# byte-for-byte-equivalent environment on every machine -- required by the
-# assignment brief ("Pin versions so the build is deterministic").
+# byte-for-byte-equivalent, deterministic environment on every machine.
 #
 # python:3.12.5-slim-bookworm is pinned by full version+codename (not just
 # `3.12-slim`) for the same reason: floating tags are re-pointed upstream to

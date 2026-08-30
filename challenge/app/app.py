@@ -3,7 +3,7 @@ Nimbus Notes -- the Track A challenge service.
 
 A small internal note-sharing tool for a fictional team ("Nimbus"). The
 service is original: its API surface, data model, bug chain, session-token
-format, flag, and narrative were authored for this assignment and are not
+format, flag, and narrative were authored for this project and are not
 copied or adapted from any public CTF, writeup, or challenge archive (see
 explainability/00_track_and_category_decision.md for the originality
 statement and explainability/06_references.md for every external source

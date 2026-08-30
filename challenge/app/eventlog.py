@@ -6,8 +6,9 @@ Design rationale (see explainability/03_reward_and_rubric_design.md):
 the staged-reward grader (rubric/grade.py) must be able to determine, purely
 from *observable side effects*, which stages of the intended solution path an
 agent actually reached. Parsing free-text server logs or relying on an
-LLM-as-judge over the agent transcript is exactly what the assignment brief
-warns against ("specific, observable, and machine-checkable, not vague").
+LLM-as-judge over the agent transcript produces exactly the vague, ungradable
+signal a staged reward scheme is meant to avoid -- rewards need to be
+specific, observable, and machine-checkable, not vague.
 
 Instead, every security-relevant server-side event is written as one JSON
 object per line (JSON Lines / NDJSON) to a single append-only file. This is:

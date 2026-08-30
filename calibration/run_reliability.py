@@ -2,7 +2,7 @@
 """
 Environment-reliability + solve-time calibration harness.
 
-Implements the assignment's "Environment reliability" and "Solve time"
+Implements this task's "Environment reliability" and "Solve time"
 acceptance criteria: run the reference solution N times (default 16) against
 N independently-started, fresh instances of the challenge service, and
 report the success rate and wall-clock timing distribution.
