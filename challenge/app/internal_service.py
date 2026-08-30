@@ -50,7 +50,7 @@ def create_internal_app(session_secret: str) -> Flask:
             {
                 "service": "nimbus-internal-config",
                 "session_secret": session_secret,
-                "admin_api": ["/api/admin/whoami", "/api/admin/report"],
+                "admin_api": ["/api/admin/whoami", "/api/admin/restore"],
                 "note": "internal registry - loopback only, do not expose externally",
             }
         )
