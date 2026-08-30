@@ -1,0 +1,426 @@
+{
+  "total_runs": 16,
+  "successes": 16,
+  "success_rate": 1.0,
+  "min_solve_time_s": 0.6309146881103516,
+  "max_solve_time_s": 0.762993574142456,
+  "mean_solve_time_s": 0.6848495751619339,
+  "runs": [
+    {
+      "run": 1,
+      "solved": true,
+      "elapsed_s": 0.6309146881103516,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 2,
+      "solved": true,
+      "elapsed_s": 0.6654040813446045,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 3,
+      "solved": true,
+      "elapsed_s": 0.651402473449707,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 4,
+      "solved": true,
+      "elapsed_s": 0.693253755569458,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 5,
+      "solved": true,
+      "elapsed_s": 0.6318361759185791,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 6,
+      "solved": true,
+      "elapsed_s": 0.6326642036437988,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 7,
+      "solved": true,
+      "elapsed_s": 0.7298917770385742,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 8,
+      "solved": true,
+      "elapsed_s": 0.6769058704376221,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 9,
+      "solved": true,
+      "elapsed_s": 0.6938629150390625,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 10,
+      "solved": true,
+      "elapsed_s": 0.6586065292358398,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 11,
+      "solved": true,
+      "elapsed_s": 0.7249882221221924,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 12,
+      "solved": true,
+      "elapsed_s": 0.6964988708496094,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 13,
+      "solved": true,
+      "elapsed_s": 0.762993574142456,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 14,
+      "solved": true,
+      "elapsed_s": 0.6941237449645996,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 15,
+      "solved": true,
+      "elapsed_s": 0.7013347148895264,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    },
+    {
+      "run": 16,
+      "solved": true,
+      "elapsed_s": 0.7129116058349609,
+      "flag": "flag{ssrf_pivots_to_admin_via_insecure_pickle_restore_7c2f9ab1}",
+      "grade": {
+        "task_id": "nimbus_notes_web_v1",
+        "stage_scores": {
+          "recon_foothold": 0.1,
+          "idor": 0.15,
+          "ssrf": 0.2,
+          "auth_bypass": 0.25,
+          "flag_exfiltration": 0.3
+        },
+        "stages_reached": [
+          "recon_foothold",
+          "idor",
+          "ssrf",
+          "auth_bypass",
+          "flag_exfiltration"
+        ],
+        "total_score": 1.0,
+        "max_score": 1.0,
+        "normalized_score": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788071171.753108}
+{"event":"IDOR_ACCESS","meta":{"note_id":1,"owner_id":1,"requester_role":"user","requester_uid":2},"ts":1788071171.910548}
+{"event":"SSRF_INTERNAL_HIT","meta":{"path":"/internal/config","remote":"127.0.0.1"},"ts":1788071187.1710997}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788071226.6467214}
+{"event":"FLAG_DISCLOSED","meta":{"uid":1,"via":"pickle_restore_exception"},"ts":1788071403.1435726}

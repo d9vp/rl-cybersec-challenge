@@ -1,0 +1,20 @@
+{
+  "description": "Environment reliability + solve-time, measured against the REAL Docker container (docker compose up --build), not the bare-process proxy used earlier in this project's development (see reliability_results.json / explainability/04_calibration_methodology.md for why a bare-process proxy was used before Docker became available on the build machine). This is the authoritative number.",
+  "method": "16x: docker compose down && docker compose up -d && wait for healthcheck && python solution/solve.py --target http://localhost:8080",
+  "docker_version": "29.7.2",
+  "compose_version": "v5.4.0",
+  "total_runs": 16,
+  "successes": 16,
+  "success_rate": 1.0,
+  "min_solve_time_s": 0.2700386047363281,
+  "max_solve_time_s": 0.363619327545166,
+  "mean_solve_time_s": 0.30900418758392334,
+  "per_run_elapsed_s": [
+    0.3180205821990967, 0.2792637348175049, 0.3463902473449707,
+    0.27494192123413086, 0.363619327545166, 0.2754364013671875,
+    0.2926907539367676, 0.30039119720458984, 0.3481318950653076,
+    0.3063318729400635, 0.2901298999786377, 0.30342936515808105,
+    0.3396267890930176, 0.27492380142211914, 0.3607006072998047,
+    0.2700386047363281
+  ]
+}

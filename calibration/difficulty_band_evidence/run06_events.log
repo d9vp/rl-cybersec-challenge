@@ -1,0 +1,9 @@
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788109253.0518959}
+{"event":"IDOR_ACCESS","meta":{"note_id":1,"owner_id":1,"requester_role":"user","requester_uid":2},"ts":1788109286.1643336}
+{"event":"SSRF_INTERNAL_HIT","meta":{"path":"/internal/config","remote":"127.0.0.1"},"ts":1788109300.4198408}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109359.126245}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109392.5053678}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109392.5134223}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109431.1785047}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109450.2050633}
+{"event":"FLAG_DISCLOSED","meta":{"uid":1,"via":"pickle_restore"},"ts":1788109450.2170327}

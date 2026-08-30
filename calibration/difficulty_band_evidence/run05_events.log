@@ -1,0 +1,16 @@
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788109514.882293}
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788109533.0905378}
+{"event":"IDOR_ACCESS","meta":{"note_id":1,"owner_id":1,"requester_role":"user","requester_uid":2},"ts":1788109533.10181}
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788109546.6926649}
+{"event":"SSRF_INTERNAL_HIT","meta":{"path":"/internal/config","remote":"127.0.0.1"},"ts":1788109546.7128284}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109562.6058648}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109579.170082}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109640.6804206}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109664.1421103}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109683.5053697}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109683.5258172}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109697.4684947}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109697.4913785}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109697.5310795}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788109713.2197196}
+{"event":"FLAG_DISCLOSED","meta":{"uid":1,"via":"pickle_restore_exception"},"ts":1788109713.275602}

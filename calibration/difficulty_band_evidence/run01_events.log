@@ -1,0 +1,12 @@
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":2},"ts":1788071139.7095287}
+{"event":"IDOR_ACCESS","meta":{"note_id":1,"owner_id":1,"requester_role":"user","requester_uid":2},"ts":1788071139.724185}
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":3},"ts":1788071158.806103}
+{"event":"IDOR_ACCESS","meta":{"note_id":1,"owner_id":1,"requester_role":"user","requester_uid":3},"ts":1788071158.8128314}
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":4},"ts":1788071181.4199975}
+{"event":"AUTH_SUCCESS","meta":{"role":"user","uid":5},"ts":1788071203.3109875}
+{"event":"SSRF_INTERNAL_HIT","meta":{"path":"/internal/config","remote":"127.0.0.1"},"ts":1788071203.3578775}
+{"event":"SSRF_INTERNAL_HIT","meta":{"path":"/internal/health","remote":"127.0.0.1"},"ts":1788071203.4803884}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":1},"ts":1788071234.0131483}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":0},"ts":1788071234.073937}
+{"event":"ADMIN_ACCESS","meta":{"forged":true,"uid":2},"ts":1788071234.0969667}
+{"event":"FLAG_DISCLOSED","meta":{"uid":1,"via":"pickle_restore"},"ts":1788071316.0523226}
