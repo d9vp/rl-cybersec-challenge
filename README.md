@@ -5,23 +5,28 @@ Broken Object-Level Authorization -> Server-Side Request Forgery ->
 authentication-token forgery -> insecure deserialization/RCE --
 built as a fully runnable, self-contained challenge with a machine-readable
 staged-reward rubric, a working reference exploit, and measured
-calibration numbers.
+calibration numbers. Designed as an SFT + RL training-data sample: a
+runnable environment, a reference solution, and a staged reward scheme
+for a competent agent to be scored against.
 
-This is the deliverable for the "Cybersecurity Training-Data Design"
-take-home assignment (Track A: CTF task, SFT + RL data). See
-`DESIGN_NOTE.md` for the one-page summary of key decisions.
+See `DESIGN_NOTE.md` for the one-page summary of key decisions.
 
-This README is self-contained for grading purposes: the category
-justification, attack path, reward rubric, calibration numbers, extension
-sketch for the other categories, and references are all below.
-`explainability/` is a separate, gitignored folder of much longer
-private working notes -- it is not part of the graded submission.
+This README is self-contained: the category justification, attack path,
+reward rubric, calibration numbers, extension sketch for the other
+categories, and references are all below. `explainability/` is a
+separate, gitignored folder of much longer private working notes -- it
+is not part of this submission.
 
-*AI-assistance note (per the assignment's ground rules): coding and
-documentation for this submission were done with AI-assisted tooling
-(Claude Code); the challenge design, vulnerability chain, reward
-framing, and calibration approach are my own, and I independently
-re-ran and verified every result reported below.*
+*AI-assistance note: Claude (Claude Code) was used for documentation
+drafting, some implementation code, and code review/feedback on this
+project -- e.g. tightening the rubric's wording, catching a stale route
+reference during a review pass, and drafting/editing prose. The
+challenge concept, the vulnerability chain and how its stages connect,
+the reward/scoring design, and the calibration methodology are my own;
+every result reported below was independently re-run and verified by me,
+not taken from a draft on faith. Total hands-on time on this submission
+was about 8 hours, spread across design, implementation, environment
+setup, and the calibration work below.*
 
 ## Quick start
 
@@ -72,13 +77,12 @@ only way to find that out was to actually run it.
 
 ## Category: web -- and why it's representative
 
-Track A requires picking one category and justifying it. **Web** was
-chosen (over crypto/pwn/rev/forensics/misc) because:
+**Web** was chosen (over crypto/pwn/rev/forensics/misc) because:
 
-- The assignment frames the deliverable around a live "challenge
-  service" that an agent interacts with over many turns -- web is the
-  most natural fit for that framing among the categories fully buildable
-  and testable in this project's environment (see above).
+- The task is meant to be a live "challenge service" an agent interacts
+  with over many turns, not a static file to analyze -- web is the most
+  natural fit for that shape among the categories fully buildable and
+  testable in this project's environment (see above).
 - This challenge chains four of the most common real-world web
   vulnerability classes end to end: **Broken Object-Level Authorization /
   IDOR** (CWE-639), **Server-Side Request Forgery** (CWE-918),
@@ -98,12 +102,13 @@ chosen (over crypto/pwn/rev/forensics/misc) because:
 
 **Originality statement:** the service, its API surface, the specific bug
 placements and how they chain together, the hint text, the session-token
-format, and the flag are authored for this assignment. No component is
+format, and the flag are original to this project. No component is
 copied or adapted from an existing CTF challenge, writeup, or archive.
 The underlying *techniques* (IDOR, SSRF, signed-token forgery, insecure
 deserialization) are standard, well-documented vulnerability classes --
-exactly the kind of "standard tooling" the assignment's ground rules
-explicitly permit building original challenges out of.
+building an original challenge out of standard, publicly-documented
+techniques is normal CTF-authoring practice; what has to be original is
+the specific challenge, not the invention of new bug categories.
 
 **Prior-art check, disclosed proactively:** searching for prior art on
 this chain's *shape* turned up a web challenge from LYKNCTF 2026 (a
@@ -231,7 +236,7 @@ are reached, satisfying the "partial credit strictly monotonic toward the
 final goal" requirement, without requiring stages to be completed in a
 specific literal order. See `explainability/03_reward_and_rubric_design.md`
 for the full argument (including why this differs slightly from the
-strict multiplicative-gating formula in my own pre-assignment research
+strict multiplicative-gating formula in my own preparatory research
 notes, and why that's an intentional, justified choice, not an
 oversight).
 
@@ -247,8 +252,9 @@ Numbers actually measured on this machine, not estimated. Full method in
 | Environment reliability | >=14/16 (~88%) | **16/16 (100%), against the real Docker container** (`docker compose up --build` x16, tore down and rebuilt fresh each time) | `calibration/reliability_results_containerized.json` |
 | Solve time (wall-clock) | < 5 min | **~0.31s mean** (0.27-0.36s range, 16 real containerized runs) | same |
 | Not trivial | not solvable in <=2 turns | Confirmed -- reference solution needs 5 distinct HTTP-level stages; no single request returns the flag | `solution/solve.py` |
-| Difficulty band (16-turn budget, competent agent, blind) | fails < 40% (solves >= 60%), **>= 16 rollouts** | Solve rate clears the 60% floor (**100%, 4/4 genuine blind difficulty-probe rollouts**, all independently re-derivable via `python calibration/verify_difficulty_band.py`), **but n=4 is a very small sample and the rollout count does not clear the assignment's stated n>=16 floor.** A separate 2 rollouts exist tagged `purpose: fix_validation` in the evidence manifest -- reruns launched specifically to confirm a later scoring fix didn't change solvability (see "Round 5" below), not blind difficulty samples, so `verify_difficulty_band.py` correctly reports them apart from the headline figure rather than pooling them in to make the count look larger. With n=4, 100% should be read as "no evidence of excessive difficulty yet," not as a settled rate -- see below for why the sample is this small and what's needed to grow it | `calibration/difficulty_band_evidence/`, `explainability/04_calibration_methodology.md` |
+| Difficulty band (16-turn budget, competent agent, blind) | fails < 40% (solves >= 60%), **>= 16 rollouts** | Solve rate clears the 60% floor (**100%, 4/4 genuine blind difficulty-probe rollouts**, all independently re-derivable via `python calibration/verify_difficulty_band.py`), **but n=4 is a very small sample and the rollout count does not clear this task's own n>=16 target.** A separate 2 rollouts exist tagged `purpose: fix_validation` in the evidence manifest -- reruns launched specifically to confirm a later scoring fix didn't change solvability (see "Round 5" below), not blind difficulty samples, so `verify_difficulty_band.py` correctly reports them apart from the headline figure rather than pooling them in to make the count look larger. With n=4, 100% should be read as "no evidence of excessive difficulty yet," not as a settled rate -- see below for why the sample is this small and what's needed to grow it | `calibration/difficulty_band_evidence/`, `explainability/04_calibration_methodology.md` |
 | Reward granularity | >= 3-5 gradable stages, monotonic | **5 stages**, independently scored, monotonic by construction (see rubric section above) | `rubric/rubric.json` |
+| Cold build (technical constraint) | < 10 min | **~42s**, measured with the local image, all `docker builder` cache, and the `python:3.12.5-slim-bookworm` base image all removed first (`docker builder prune -a` + `docker rmi`), then `docker compose build --no-cache` timed end to end -- a genuinely cold build, not just a cacheless one | measured directly by hand; not yet captured in a checked-in script the way the other rows are (see "Known limitations") |
 
 The environment-reliability and solve-time numbers above were originally
 measured against a bare `python app.py` process (no Docker was available
@@ -256,7 +262,7 @@ on the build machine at the time -- see "Known limitations"); those
 figures are preserved in `calibration/reliability_results.json` for the
 record, but the containerized numbers above supersede them as the
 authoritative measurement, taken against the exact artifact
-(`docker compose up --build`) the assignment actually asks for.
+(`docker compose up --build`) this task is actually meant to ship.
 
 ### Difficulty-band methodology, in brief
 
@@ -385,6 +391,21 @@ This was an iterative, evidence-driven process, not a single measurement:
   is a regression check, not a blind difficulty sample, and counting it
   as one would inflate the headline percentage without adding a
   genuinely independent data point.
+- **Round 6 (code-review pass, not a test):** a direct read of
+  `challenge/app/internal_service.py` found that the internal registry's
+  advertised admin routes included a stale entry,
+  `/api/admin/report`, left over from before the capstone swap -- no such
+  route has ever existed; the real second admin route is
+  `/api/admin/restore`. Confirmed this never affected solvability before
+  changing anything: the actual discovery path a solver uses is
+  `/api/admin/whoami`'s own response text, which was always correct, and
+  nothing in `rubric/rubric.json` or `rubric/grade.py` reads the
+  registry's route list. **Fixed** with a one-line change, then
+  re-verified with a full `docker compose build`, a live
+  `solution/solve.py` run against the rebuilt container (clean solve, same
+  flag), and `rubric/grade.py` against that run's event log (1.0/1.0, all
+  five stages) -- no recalibration needed, since the discovery mechanism
+  the difficulty-band rollouts actually exercised was never wrong.
 
 ## Offline & isolation
 
@@ -413,7 +434,7 @@ This was an iterative, evidence-driven process, not a single measurement:
   rather than silently dropped.
 - All dependencies are pinned exactly (`challenge/app/requirements.txt`,
   `solution/requirements.txt`) and the base image is pinned to a full
-  version+codename tag, per the assignment's determinism requirement.
+  version+codename tag, so the build is deterministic run to run.
 - **Flag randomization for production/training use.** The flag shipped in
   this repo is a fixed default (`FLAG` env var, overridable at
   `docker run`/compose time -- see `challenge/docker-compose.yml`'s
@@ -452,7 +473,7 @@ categories:
   applies directly.
 - **Pwn (sketched, not built -- see "Known limitations"):** a small C
   service with a classic stack buffer-overflow (original code and story,
-  not the specific CVE pattern from my pre-assignment research notes),
+  not the specific CVE pattern from my preparatory research notes),
   compiled non-PIE with the stack canary off but NX left *on* (the
   intended solution is a `ret2win`, not shellcode injection). The
   overflow redirects execution to a `win(secret)` function reachable only
@@ -480,8 +501,8 @@ categories:
    shipped capstone, 100% clean-solve, all 4 with raw logs preserved and
    independently re-derivable).** That comfortably clears the 60% floor
    as a rate, but a sample this small says little beyond "no evidence of
-   excessive difficulty yet," and it falls well short of the assignment's
-   own 16-rollout minimum -- the clearest open item in this submission.
+   excessive difficulty yet," and it falls well short of this task's own
+   16-rollout minimum -- the clearest open item in this submission.
    The straightforward next step
    is exactly what `calibration/spawn_instances.py` is for: launch more
    blind rollouts tagged `purpose: difficulty_probe`, append their event
@@ -528,6 +549,13 @@ categories:
    loopback) would close it properly. Worth doing if this challenge is
    ever deployed somewhere with real internet access rather than an
    already-isolated sandbox/VM.
+7. **The cold-build measurement (see the calibration table above) is a
+   one-off manual timing, not a checked-in, re-runnable script** the way
+   `calibration/run_reliability.py` and `verify_difficulty_band.py` are
+   for the other two numbers. A `calibration/measure_cold_build.sh` that
+   does the prune-then-time sequence automatically and writes a result
+   file would bring it up to the same reproducibility bar as everything
+   else in this table.
 
 ## References
 
